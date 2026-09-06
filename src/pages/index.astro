@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { artist, projects, localPath } from '../data/site';
+---
+<BaseLayout>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="little-line" aria-hidden="true"></span> PEDRO SÁ · ILUSTRADOR</p>
+      <h1 id="hero-title">Pequenas histórias.<br />Mundos <em>imensos.</em></h1>
+      <p class="hero-lead">Ilustrações para livros infantis, feitas para despertar a imaginação e acompanhar quem está descobrindo o mundo.</p>
+      <a class="button" href="#trabalhos">Explore meu trabalho <span aria-hidden="true">↓</span></a>
+      <span class="hero-note">Um convite para olhar com curiosidade.</span>
+    </div>
+    <figure class="hero-art">
+      <a href={localPath('trabalhos/ilustracao-infantil/')} aria-label="Conheça o projeto Os Grandes Amigos de Léo">
+        <img src={localPath('images/leo-sala.webp')} alt={projects[0].alt} width="1400" height="731" fetchpriority="high" />
+      </a>
+      <figcaption><span>Uma página, muitas possibilidades.</span><span aria-hidden="true">01 / 06</span></figcaption>
+    </figure>
+  </section>
+  <div class="chapter-strip" aria-hidden="true"><span>IMAGINAÇÃO</span><span>✳</span><span>COR</span><span>✳</span><span>AFETO</span><span>✳</span><span>HISTÓRIAS</span><span>✳</span><span>DESCOBERTAS</span></div>
+  <section id="trabalhos" class="works wrap" aria-labelledby="works-title">
+    <div class="section-heading"><div><p class="eyebrow">01 — PORTFÓLIO</p><h2 id="works-title">Cada desenho,<br />uma nova <em>história.</em></h2></div><p>Um passeio por personagens,<br />aventuras e pequenos grandes mundos.</p></div>
+    <div class="project-grid">
+      {projects.map((project, index) => <article class="project-card">
+        <a href={localPath(`trabalhos/${project.slug}/`)} class="project-link">
+          <div class="project-image" style={`--image-bg:${project.color}`}><img src={localPath(`images/${project.image}`)} alt={project.alt} width="808" height="632" loading="lazy" decoding="async" /><span class="project-open" aria-hidden="true">↗</span></div>
+          <div class="project-caption"><div><p>{project.category}</p><h3>{project.title}</h3></div><span class="project-number" aria-hidden="true">0{index + 1}</span></div>
+        </a>
+      </article>)}
+    </div>
+    <a class="text-link" href={artist.behance} target="_blank" rel="noopener noreferrer">Mais histórias no Behance <span aria-hidden="true">↗</span></a>
+  </section>
+  <section id="sobre" class="about-section" aria-labelledby="about-title"><div class="wrap about-grid">
+    <div class="about-image"><img src={localPath('images/exagerar.webp')} alt={projects[4].alt} width="666" height="521" loading="lazy" /><span class="image-label">Pequenos gestos. Grandes sentimentos.</span></div>
+    <div class="about-copy"><p class="eyebrow">02 — POR TRÁS DOS TRAÇOS</p><h2 id="about-title">Oi, eu sou<br />o <em>Pedro!</em></h2><p>Sou ilustrador de livros infantis, do Rio de Janeiro. Gosto de arte, futebol e animes — e de encontrar histórias nas coisas que fazem parte da vida.</p><p>Por aqui, personagens, cores e texturas se encontram para dar vida a universos que convidam as crianças a imaginar.</p><a class="text-link" href={artist.instagram} target="_blank" rel="noopener noreferrer">Me acompanhe no Instagram <span aria-hidden="true">↗</span></a></div>
+  </div></section>
+  <section id="contato" class="contact-section wrap" aria-labelledby="contact-title">
+    <p class="eyebrow">03 — VAMOS CRIAR JUNTOS</p>
+    <div class="contact-grid"><h2 id="contact-title">Sua próxima história<br />pode começar<br /><em>com um olá.</em></h2><div><p>Está escrevendo um livro ou procurando um ilustrador para um projeto editorial? Me conte sua ideia.</p><a class="button" href={`mailto:${artist.email}`}>Escreva para mim <span aria-hidden="true">↗</span></a><p class="contact-email"><a href={`mailto:${artist.email}`}>{artist.email}</a></p><p class="contact-hint">Conte um pouco sobre o projeto e o prazo que você tem em mente.</p><div class="contact-socials"><a href={artist.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={artist.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a></div></div></div>
+  </section>
+</BaseLayout>

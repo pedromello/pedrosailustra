@@ -1,0 +1,43 @@
+---
+import { artist, localPath } from '../data/site';
+import '../styles/global.css';
+interface Props { title?: string; description?: string; }
+const { title = 'Pedro Sá — Ilustração para pequenos grandes mundos', description = 'Ilustrações de Pedro Sá para livros infantis. Conheça os trabalhos e entre em contato para dar vida à sua próxima história.' } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf9f6" />
+    <meta name="author" content={artist.name} />
+    <title>{title}</title>
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <link rel="icon" href={localPath('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header wrap">
+      <a class="brand" href={localPath()} aria-label="Pedro Sá, início">pedro sá<span>ilustração & imaginação</span></a>
+      <nav aria-label="Navegação principal">
+        <a href={localPath('#trabalhos')}>Trabalhos</a>
+        <a href={localPath('#sobre')}>Sobre</a>
+        <a class="nav-contact" href={localPath('#contato')}>Vamos conversar <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="conteudo"><slot /></main>
+    <footer class="site-footer wrap">
+      <a class="brand footer-brand" href={localPath()}>pedro sá<span>Histórias que ficam com a gente.</span></a>
+      <div class="footer-links"><a href={artist.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={artist.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a></div>
+      <p>© {new Date().getFullYear()} Pedro Sá.<br />Ilustrações: todos os direitos reservados.</p>
+    </footer>
+  </body>
+</html>
