@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowUpRight from './ArrowUpRight.astro';
 import { artist, localPath } from '../data/site';
 import { messages, type Locale } from '../i18n';
 import artworkTranslations from '../i18n/artworks.json';
@@ -31,23 +32,23 @@ const rows = rowLengths.map(length => {
     {rows.map((row, rowIndex) => <div class="art-row">
       {row.map(art => <a class="art-tile" id={art.id} href={localPath(art.full)} data-artwork data-full={localPath(art.full)} data-alt={art.alt} data-width={art.width} data-height={art.height} style={`--ratio:${art.cardWidth / art.cardHeight}`} aria-label={`${t.enlarge}: ${art.alt}`}>
         <img src={localPath(art.card)} srcset={`${localPath(art.small)} ${art.smallWidth}w, ${localPath(art.card)} ${art.cardWidth}w`} sizes={row.length === 1 ? '(max-width: 600px) calc(100vw - 32px), (max-width: 1440px) calc(100vw - 80px), 1360px' : '(max-width: 600px) calc(100vw - 32px), (max-width: 1440px) 65vw, 880px'} width={art.cardWidth} height={art.cardHeight} alt={art.alt} loading={rowIndex === 0 ? 'eager' : 'lazy'} fetchpriority={rowIndex === 0 ? 'high' : 'auto'} decoding="async" />
-        <span class="art-zoom" aria-hidden="true">↗</span>
+        <span class="art-zoom" aria-hidden="true"><ArrowUpRight /></span>
       </a>)}
     </div>)}
   </section>
   <section id="sobre" class="about-section" aria-labelledby="about-title"><div class="wrap about-grid">
     <div><p class="eyebrow">{t.aboutEyebrow}</p><h2 id="about-title">{t.aboutHeading}<br /><em>{t.aboutEmphasis}</em></h2></div>
-    <div class="about-copy"><p>{t.aboutFirst}</p><p>{t.aboutSecond}</p><a class="text-link" href={artist.instagram} target="_blank" rel="noopener noreferrer">{t.follow} ↗</a></div>
+    <div class="about-copy"><p>{t.aboutFirst}</p><p>{t.aboutSecond}</p><a class="text-link" href={artist.instagram} target="_blank" rel="noopener noreferrer">{t.follow} <ArrowUpRight /></a></div>
   </div></section>
   <section id="contato" class="contact-section wrap" aria-labelledby="contact-title">
     <p class="eyebrow">{t.contactEyebrow}</p>
-    <div class="contact-grid"><h2 id="contact-title">{t.contactLine1}<br />{t.contactLine2}<br /><em>{t.contactEmphasis}</em></h2><div><p>{t.contactDescription}</p><a class="button" href={`mailto:${artist.email}`}>{t.write} <span aria-hidden="true">↗</span></a><p class="contact-email"><a href={`mailto:${artist.email}`}>{artist.email}</a></p><p class="contact-hint">{t.contactHint}</p><div class="contact-socials"><a href={artist.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={artist.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a></div></div></div>
+    <div class="contact-grid"><h2 id="contact-title">{t.contactLine1}<br />{t.contactLine2}<br /><em>{t.contactEmphasis}</em></h2><div><p>{t.contactDescription}</p><a class="button" href={`mailto:${artist.email}`}>{t.write} <span aria-hidden="true"><ArrowUpRight /></span></a><p class="contact-email"><a href={`mailto:${artist.email}`}>{artist.email}</a></p><p class="contact-hint">{t.contactHint}</p><div class="contact-socials"><a href={artist.instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight /></a><a href={artist.behance} target="_blank" rel="noopener noreferrer">Behance <ArrowUpRight /></a></div></div></div>
   </section>
   <dialog class="art-viewer" aria-label={t.viewer} data-loading={t.loading} data-load-error={t.loadError}>
     <div class="viewer-bar"><span class="viewer-counter" aria-live="polite"></span><button class="viewer-close" type="button" autofocus>{t.close} <span aria-hidden="true">×</span></button></div>
     <div class="viewer-stage"><img class="viewer-image" alt="" width="2200" height="1200" /><p class="viewer-status" role="status"></p></div>
     <div class="viewer-bottom"><button class="viewer-prev" type="button" aria-label={t.previous}>←</button><p class="viewer-caption"></p><button class="viewer-next" type="button" aria-label={t.next}>→</button></div>
-    <a class="viewer-original" href="#artes" target="_blank" rel="noopener noreferrer">{t.openImage} ↗</a>
+    <a class="viewer-original" href="#artes" target="_blank" rel="noopener noreferrer">{t.openImage} <ArrowUpRight /></a>
   </dialog>
 </BaseLayout>
 <script>

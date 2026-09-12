@@ -1,5 +1,6 @@
 ---
 import { artist, localPath } from '../data/site';
+import ArrowUpRight from '../components/ArrowUpRight.astro';
 import { messages, locales, languageNames, localePath, type Locale } from '../i18n';
 import '../styles/global.css';
 interface Props { title?: string; description?: string; locale?: Locale; autoLocale?: boolean; notFound?: boolean; }
@@ -62,7 +63,7 @@ const canonical = Astro.site && !notFound ? new URL(localePath(locale), Astro.si
         <nav class="primary-nav" aria-label={t.navigation}>
           <a href={localePath(locale, '#artes')}>{t.works}</a>
           <a href={localePath(locale, '#sobre')}>{t.about}</a>
-          <a class="nav-contact" href={localePath(locale, '#contato')}>{t.talk} <span aria-hidden="true">↗</span></a>
+          <a class="nav-contact" href={localePath(locale, '#contato')}>{t.talk} <span aria-hidden="true"><ArrowUpRight /></span></a>
         </nav>
         <nav class="language-switcher" aria-label={t.language}>
           {locales.map(lang => <a href={localePath(lang, suffix)} lang={messages[lang].lang} hreflang={messages[lang].lang} aria-label={languageNames[lang]} title={languageNames[lang]} aria-current={lang === locale ? 'page' : undefined} data-language={lang}>{lang.toUpperCase()}</a>)}
@@ -72,7 +73,7 @@ const canonical = Astro.site && !notFound ? new URL(localePath(locale), Astro.si
     <main id="conteudo"><slot /></main>
     <footer class="site-footer wrap">
       <a class="brand footer-brand" href={localePath(locale)}>pedro sá<span>{t.footerTagline}</span></a>
-      <div class="footer-links"><a href={artist.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={artist.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a></div>
+      <div class="footer-links"><a href={artist.instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight /></a><a href={artist.behance} target="_blank" rel="noopener noreferrer">Behance <ArrowUpRight /></a></div>
       <p>© {new Date().getFullYear()} Pedro Sá.<br />{t.rights}</p>
     </footer>
   </body>

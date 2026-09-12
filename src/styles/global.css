@@ -179,7 +179,7 @@ h2{font-size:clamp(2.7rem,4vw,3.9rem)}
 .site-header .language-switcher a:hover{background:var(--lime);color:var(--ink)}
 @media(max-width:1050px){.header-controls{flex-direction:column;align-items:flex-end;gap:10px}}
 @media(max-width:600px){.site-header{flex-wrap:wrap;align-items:center;gap:16px}.header-controls{display:contents}.site-header .primary-nav{order:3;justify-content:space-between;max-width:none;width:100%;gap:8px;font-size:.8rem}.site-header .language-switcher{max-width:none}.site-header .language-switcher a{min-width:40px;padding:0 7px}.site-header .brand span{max-width:none}.not-found{padding-block:60px}.not-found h1{font-size:clamp(2.2rem,9vw,3rem)}}
-.footer-links a,.contact-socials a{display:inline-flex;align-items:center;min-height:44px}
+.footer-links a,.contact-socials a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
 @media(max-width:440px){.site-header nav{gap:0 .8rem}
 .hero h1{font-size:2.7rem}
 .contact-grid h2{font-size:2.8rem}
