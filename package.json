@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:build": "node scripts/check-build.mjs"
+    "check:build": "node scripts/check-build.mjs",
+    "import:portfolio": "node scripts/import-portfolio.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",
@@ -23,5 +24,8 @@
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "sharp": "0.35.3"
   }
 }

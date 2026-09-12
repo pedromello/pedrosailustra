@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { messages, localePath, type Locale } from '../i18n';
+interface Props { locale?: Locale; autoLocale?: boolean; }
+const { locale = 'pt', autoLocale = false } = Astro.props;
+const t = messages[locale];
+---
+<BaseLayout locale={locale} autoLocale={autoLocale} notFound title={t.notFoundTitle}>
+  <section class="not-found wrap">
+    <p class="eyebrow">{t.notFoundEyebrow}</p>
+    <h1>{t.notFoundHeading}</h1>
+    <p>{t.notFoundDescription}</p>
+    <a class="button" href={localePath(locale)}>{t.backHome} →</a>
+  </section>
+</BaseLayout>

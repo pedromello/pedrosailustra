@@ -1,12 +1,16 @@
 ---
 import { artist, localPath } from '../data/site';
+import { messages, locales, languageNames, localePath, type Locale } from '../i18n';
 import '../styles/global.css';
-interface Props { title?: string; description?: string; }
-const { title = 'Pedro Sá — Ilustração para pequenos grandes mundos', description = 'Ilustrações de Pedro Sá para livros infantis. Conheça os trabalhos e entre em contato para dar vida à sua próxima história.' } = Astro.props;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+interface Props { title?: string; description?: string; locale?: Locale; autoLocale?: boolean; notFound?: boolean; }
+const { locale = 'pt', autoLocale = false, notFound = false } = Astro.props;
+const t = messages[locale];
+const { title = t.title, description = t.description } = Astro.props;
+const suffix = notFound ? '404/' : '';
+const canonical = Astro.site && !notFound ? new URL(localePath(locale), Astro.site) : undefined;
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={t.lang} data-auto-locale={autoLocale ? 'true' : undefined} data-base={localPath()} data-locale-suffix={suffix}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -15,29 +19,61 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <meta name="theme-color" content="#faf9f6" />
     <meta name="author" content={artist.name} />
     <title>{title}</title>
-    {canonical && <link rel="canonical" href={canonical} />}
+    {notFound && <meta name="robots" content="noindex, follow" />}
+    {canonical && <>
+      <link rel="canonical" href={canonical} />
+      {locales.map(lang => <link rel="alternate" hreflang={messages[lang].lang} href={new URL(localePath(lang), Astro.site)} />)}
+      <link rel="alternate" hreflang="x-default" href={new URL(localPath(), Astro.site)} />
+    </>}
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={t.ogLocale} />
+    {locales.filter(lang => lang !== locale).map(lang => <meta property="og:locale:alternate" content={messages[lang].ogLocale} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" href={localPath('favicon.svg')} type="image/svg+xml" />
+    <script>
+      import { selectLocale, localeFromPath, preferenceKey } from '../i18n/locale.mjs';
+      const root = document.documentElement;
+      const base = root.dataset.base!;
+      if (root.dataset.autoLocale === 'true') {
+        let saved = null;
+        try { saved = localStorage.getItem(preferenceKey); } catch { /* Private browsing may block storage. */ }
+        const locale = localeFromPath(location.pathname, base) || selectLocale(navigator.languages?.length ? navigator.languages : [navigator.language], saved);
+        location.replace(`${base}${locale}/${root.dataset.localeSuffix || ''}${location.search}${location.hash}`);
+      }
+      document.querySelectorAll<HTMLAnchorElement>('[data-language]').forEach(link => {
+        link.addEventListener('click', event => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          try { localStorage.setItem(preferenceKey, link.dataset.language!); } catch { /* Links work without storage. */ }
+          const target = new URL(link.href);
+          target.search = location.search;
+          if (!root.dataset.localeSuffix) target.hash = location.hash;
+          link.href = target.href;
+        });
+      });
+    </script>
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo">{t.skip}</a>
     <header class="site-header wrap">
-      <a class="brand" href={localPath()} aria-label="Pedro Sá, início">pedro sá<span>ilustração & imaginação</span></a>
-      <nav aria-label="Navegação principal">
-        <a href={localPath('#trabalhos')}>Trabalhos</a>
-        <a href={localPath('#sobre')}>Sobre</a>
-        <a class="nav-contact" href={localPath('#contato')}>Vamos conversar <span aria-hidden="true">↗</span></a>
-      </nav>
+      <a class="brand" href={localePath(locale)} aria-label={t.home}>pedro sá<span>{t.tagline}</span></a>
+      <div class="header-controls">
+        <nav class="primary-nav" aria-label={t.navigation}>
+          <a href={localePath(locale, '#artes')}>{t.works}</a>
+          <a href={localePath(locale, '#sobre')}>{t.about}</a>
+          <a class="nav-contact" href={localePath(locale, '#contato')}>{t.talk} <span aria-hidden="true">↗</span></a>
+        </nav>
+        <nav class="language-switcher" aria-label={t.language}>
+          {locales.map(lang => <a href={localePath(lang, suffix)} lang={messages[lang].lang} hreflang={messages[lang].lang} aria-label={languageNames[lang]} title={languageNames[lang]} aria-current={lang === locale ? 'page' : undefined} data-language={lang}>{lang.toUpperCase()}</a>)}
+        </nav>
+      </div>
     </header>
     <main id="conteudo"><slot /></main>
     <footer class="site-footer wrap">
-      <a class="brand footer-brand" href={localPath()}>pedro sá<span>Histórias que ficam com a gente.</span></a>
+      <a class="brand footer-brand" href={localePath(locale)}>pedro sá<span>{t.footerTagline}</span></a>
       <div class="footer-links"><a href={artist.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><a href={artist.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a></div>
-      <p>© {new Date().getFullYear()} Pedro Sá.<br />Ilustrações: todos os direitos reservados.</p>
+      <p>© {new Date().getFullYear()} Pedro Sá.<br />{t.rights}</p>
     </footer>
   </body>
 </html>

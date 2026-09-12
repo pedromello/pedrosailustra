@@ -1,6 +1,8 @@
 # Pedro Sá — portfólio de ilustração infantil
 
-Protótipo em Astro 7, inspirado na arquitetura de [pedromello/pedro.tec.br](https://github.com/pedromello/pedro.tec.br), com identidade visual própria para o artista. Home, seis páginas de projetos, biografia, e-mail e redes sociais. HTML e CSS estáticos, sem servidor de aplicação, banco de dados ou JavaScript de interface em produção.
+Portfólio em Astro 7, inspirado na arquitetura de [pedromello/pedro.tec.br](https://github.com/pedromello/pedro.tec.br), com identidade visual própria para o artista. A revisão local de setembro apresenta 31 artes em uma vitrine contínua, em ordem misturada, com ampliação, biografia, e-mail e redes sociais. Páginas estáticas e JavaScript mínimo para o visualizador, sem servidor de aplicação ou banco de dados.
+
+**Atualização de setembro de 2026:** vitrine com 31 artes, apresentação do artista e versões em português, inglês, espanhol e francês. Veja [a seleção de obras](docs/vitrine-local.md) e [a configuração de idiomas](docs/i18n.md).
 
 **Site:** https://pedromello.github.io/pedrosailustra/
 
@@ -25,13 +27,16 @@ O workflow configura `SITE_URL` e `BASE_PATH` com os valores reais do GitHub Pag
 
 ## Atualizar conteúdo
 
-- `src/data/site.ts`: nome, e-mail, Instagram, Behance, títulos, descrições e lista de projetos.
-- `src/data/details.ts`: galerias de cada projeto, créditos, textos alternativos e dimensões.
-- `public/images/`: imagens WebP locais, versionadas junto com o código.
-- `src/styles/global.css`: cores, tipografia, layout e responsividade.
+O site também tem versões completas em português, inglês, espanhol e francês, com seletor e detecção da preferência do navegador. Veja [configuração e manutenção de i18n](docs/i18n.md). Os textos ficam em `src/i18n/pt.json`, `en.json`, `es.json` e `fr.json`; as traduções das descrições das artes ficam em `src/i18n/artworks.json`.
+
+- `src/data/site.ts`: nome, e-mail, Instagram e Behance.
+- `docs/artwork-selection.json`: seleção, textos alternativos e ordem visual das 31 artes.
+- `src/data/artworks.json`: dados gerados das versões de exibição e dimensões.
+- `public/images/artes/`: somente cópias WebP do portfólio local enviado pelo artista.
+- `src/styles/global.css` e `src/styles/gallery.css`: identidade, layout e responsividade.
 - `docs/asset-sources.json`: proveniência das imagens utilizadas.
 
-Para adicionar uma obra, salve uma imagem otimizada em `public/images`, acrescente um registro em `projects` e uma galeria com o mesmo slug em `details`. Descreva as imagens no campo `alt`. Faça build e confira o site antes de enviar para `main`.
+Para atualizar o acervo, ajuste a seleção e rode `npm run import:portfolio -- "CAMINHO/MEU PORTFÓLIO"`. O importador preserva os originais e gera os tamanhos WebP. Ao alterar a quantidade ou a ordem, ajuste também `rowLengths` na home e a expectativa de quantidade no verificador. Faça build e confira a prévia. A atualização da vitrine e dos quatro idiomas foi autorizada pelo usuário em 12 de setembro de 2026.
 
 E-mail e redes foram confirmados no portfólio público do artista. O botão de e-mail abre o aplicativo de correio do visitante; o site não envia nem armazena mensagens. Não há formulário com envio simulado. Textos de apresentação são proposta editorial para este protótipo. Nenhuma ilustração foi gerada por IA.
 
@@ -43,10 +48,10 @@ O repositório foi criado **privado** e o GitHub aceitou habilitar Pages. O **si
 
 ## Imagens no GitHub
 
-Sim, faz sentido para este portfólio. Os arquivos já são WebP e leves, as páginas internas carregam imagens adicionais sob demanda e não há chamadas ao Behance para exibir as obras. Fontes também são servidas pelo próprio site. Consulte [a análise e recomendações](docs/arquitetura-e-imagens.md).
+Sim, faz sentido para este portfólio. A galeria escolhe versões WebP responsivas e carrega imagens abaixo da dobra sob demanda; a versão maior só é carregada ao ampliar. Nenhuma imagem é buscada no Behance. Fontes também são locais. Consulte [a revisão atual](docs/vitrine-local.md) e [a análise de hospedagem](docs/arquitetura-e-imagens.md).
 
 ## Créditos e direitos
 
-Ilustrações de **Pedro Sá**, obtidas do portfólio público indicado pelo solicitante para este protótipo. Todos os direitos das obras e dos livros permanecem com seus titulares; não há licença de redistribuição independente, revenda ou uso em outros projetos. O código foi escrito para este portfólio; a estrutura técnica e o workflow tomam como referência o projeto fornecido pelo usuário. Não foram copiados os artigos, fotos, marca pessoal, domínio ou identificadores de analytics do portfólio tech.
+Ilustrações de **Pedro Sá**, fornecidas pelo usuário na pasta local enviada pelo ilustrador em setembro de 2026. Todos os direitos das obras e dos livros permanecem com seus titulares; não há licença de redistribuição independente, revenda ou uso em outros projetos. O código foi escrito para este portfólio; a estrutura técnica e o workflow tomam como referência o projeto fornecido pelo usuário. Não foram copiados os artigos, fotos, marca pessoal, domínio ou identificadores de analytics do portfólio tech.
 
 As fontes Fraunces e Manrope são distribuídas via Fontsource sob SIL Open Font License; seus pacotes incluem as licenças.

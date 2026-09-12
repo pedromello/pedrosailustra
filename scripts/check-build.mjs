@@ -1,6 +1,8 @@
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { locales, selectLocale, localeFromPath } from '../src/i18n/locale.mjs';
+import { runInNewContext } from 'node:vm';
 
 const root = path.resolve('dist');
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
@@ -13,11 +15,105 @@ async function walk(dir) {
 }
 await walk(root);
 const pages = files.filter(f => f.endsWith('.html'));
-assert(pages.length >= 8, 'Home, six projects and 404 must be generated');
+assert.equal(pages.length, locales.length * 2 + 2, 'Each language needs a showcase and error page, plus two entry pages');
+const dictionaries = Object.fromEntries(await Promise.all(locales.map(async locale => [locale, JSON.parse(await readFile(`src/i18n/${locale}.json`, 'utf8'))])));
+const translatedAlts = JSON.parse(await readFile('src/i18n/artworks.json', 'utf8'));
+for (const [locale, dictionary] of Object.entries(dictionaries)) {
+  assert.deepEqual(Object.keys(dictionary).sort(), Object.keys(dictionaries.pt).sort(), `Missing translation keys: ${locale}`);
+  assert(Object.values(dictionary).every(text => typeof text === 'string' && text.trim()), `Empty translations: ${locale}`);
+}
+assert.equal(selectLocale(['en-GB', 'pt-BR']), 'en');
+assert.equal(selectLocale(['es-MX']), 'es');
+assert.equal(selectLocale(['pt-PT']), 'pt');
+assert.equal(selectLocale(['fr-FR', 'es-ES']), 'fr');
+assert.equal(selectLocale(['fr-CA']), 'fr');
+assert.equal(selectLocale(['de-DE', 'es-ES']), 'es');
+assert.equal(selectLocale(['de-DE']), 'pt');
+assert.equal(selectLocale([]), 'pt');
+assert.equal(selectLocale(['en-US'], 'es'), 'es');
+assert.equal(selectLocale(['en-US'], 'invalid'), 'en');
+assert.equal(localeFromPath('/pedrosailustra/es/missing/', '/pedrosailustra/'), 'es');
+assert.equal(localeFromPath('/en/', '/'), 'en');
+assert.equal(localeFromPath('/other/en/', '/pedrosailustra/'), undefined);
+const artworks = JSON.parse(await readFile('src/data/artworks.json', 'utf8'));
+const sources = JSON.parse(await readFile('docs/asset-sources.json', 'utf8'));
+assert.equal(artworks.length, 31, 'The supplied portfolio contains 31 images');
+assert.equal(new Set(artworks.map(a => a.id)).size, artworks.length, 'Each artwork should appear once');
+assert.deepEqual(artworks.map(a => a.id), sources.map(a => a.id));
+const allowedImages = new Set(sources.flatMap(a => a.files));
+const home = await readFile(path.join(root, 'index.html'), 'utf8');
+assert.equal((home.match(/data-artwork(?:\s|=|>)/g) || []).length, artworks.length, 'Every artwork must appear in the gallery');
+assert(!home.includes('/trabalhos/'), 'Project routes must not appear in the showcase');
+assert(home.includes('data-auto-locale="true"'), 'Root must negotiate the preferred language');
+// Exercise the actual compiled client with isolated DOM/storage doubles.
+const localeScript = [...home.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map(match => match[1]).find(code => code.includes('pedrosa.locale'));
+assert(localeScript, 'Language preference script must ship in the static build');
+function runLocaleClient({ auto = true, languages = ['en-GB'], saved = null, blocked = false, suffix = '', pathname = `${base}/`, hash = '#artes' } = {}) {
+  let redirected;
+  const savedValues = [];
+  const handlers = {};
+  const link = { href: `https://example.test${base}/es/${suffix}`, dataset: { language: 'es' }, addEventListener: (type, handler) => { handlers[type] = handler; } };
+  runInNewContext(localeScript, {
+    URL,
+    document: { documentElement: { dataset: { autoLocale: auto ? 'true' : undefined, base: `${base}/`, localeSuffix: suffix } }, querySelectorAll: () => [link] },
+    navigator: { languages, language: 'pt-BR' },
+    location: { pathname, search: '?source=portfolio', hash, replace: value => { redirected = value; } },
+    localStorage: {
+      getItem: () => { if (blocked) throw Error('Storage unavailable'); return saved; },
+      setItem: (key, value) => { if (blocked) throw Error('Storage unavailable'); savedValues.push([key, value]); },
+    },
+  });
+  return { redirected, link, handlers, savedValues };
+}
+assert.equal(runLocaleClient().redirected, `${base}/en/?source=portfolio#artes`);
+assert.equal(runLocaleClient({ saved: 'es' }).redirected, `${base}/es/?source=portfolio#artes`);
+assert.equal(runLocaleClient({ languages: ['fr-CA', 'en-US'] }).redirected, `${base}/fr/?source=portfolio#artes`);
+assert.equal(runLocaleClient({ saved: 'fr' }).redirected, `${base}/fr/?source=portfolio#artes`);
+assert.equal(runLocaleClient({ blocked: true }).redirected, `${base}/en/?source=portfolio#artes`);
+assert.equal(runLocaleClient({ languages: ['de-DE'] }).redirected, `${base}/pt/?source=portfolio#artes`);
+assert.equal(runLocaleClient({ auto: false, saved: 'es', pathname: `${base}/en/` }).redirected, undefined);
+assert.equal(runLocaleClient({ suffix: '404/', pathname: `${base}/es/missing/`, saved: 'en', hash: '' }).redirected, `${base}/es/404/?source=portfolio`);
+for (const blocked of [false, true]) {
+  const client = runLocaleClient({ auto: false, blocked });
+  client.handlers.click({ button: 0 });
+  assert.equal(client.link.href, `https://example.test${base}/es/?source=portfolio#artes`);
+  assert.equal(client.savedValues.length, blocked ? 0 : 1);
+}
+const modifiedClick = runLocaleClient({ auto: false });
+modifiedClick.handlers.click({ button: 0, ctrlKey: true });
+assert.equal(modifiedClick.savedValues.length, 0, 'Opening a new tab must not overwrite the active language');
+const escapeHtml = text => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#39;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+for (const [locale, t] of Object.entries(dictionaries)) {
+  const localized = await readFile(path.join(root, locale, 'index.html'), 'utf8');
+  assert(!localized.includes('data-auto-locale="true"'), `Explicit language links must not redirect: ${locale}`);
+  assert.equal((localized.match(/data-artwork(?:\s|=|>)/g) || []).length, artworks.length);
+  assert(localized.includes(t.international), `International experience missing: ${locale}`);
+  assert(localized.includes(escapeHtml(t.contactDescription)), `Contact translation missing: ${locale}`);
+  assert(localized.includes(`data-loading="${escapeHtml(t.loading)}"`));
+  assert(localized.includes(`data-load-error="${escapeHtml(t.loadError)}"`));
+  for (const language of locales) {
+    assert(localized.includes(`href="${base}/${language}/"`), `Language link missing: ${language}`);
+    if (process.env.SITE_URL) assert(localized.includes(`hreflang="${dictionaries[language].lang}"`));
+  }
+  if (process.env.SITE_URL) {
+    const canonical = new URL(`${base}/${locale}/`, process.env.SITE_URL).href;
+    assert(localized.includes(`rel="canonical" href="${canonical}"`), `Canonical should use locale and base: ${locale}`);
+    assert(localized.includes('hreflang="x-default"'));
+  }
+  for (const art of artworks) {
+    const alt = locale === 'pt' ? art.alt : translatedAlts[locale][art.id];
+    assert(alt, `Missing artwork translation: ${locale}/${art.id}`);
+    assert(localized.includes(`alt="${escapeHtml(alt)}"`), `Translated alt missing: ${locale}/${art.id}`);
+  }
+  const error = await readFile(path.join(root, locale, '404', 'index.html'), 'utf8');
+  assert(error.includes(escapeHtml(t.notFoundHeading)));
+  assert(error.includes('content="noindex, follow"'));
+}
 let checked = 0;
 for (const file of pages) {
   const html = await readFile(file, 'utf8');
-  assert.match(html, /<html[^>]+lang="pt-BR"/);
+  const locale = path.relative(root, file).split(path.sep)[0];
+  assert(html.includes(`lang="${dictionaries[locale]?.lang || 'pt-BR'}"`));
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `One heading per page: ${file}`);
   assert(!/localhost|127\.0\.0\.1|pedro\.tec\.br|GT-5NPZT8FB/.test(html), `Source-site data leaked: ${file}`);
   for (const tag of html.matchAll(/<(?:a|link|script|img)\b[^>]*>/g)) {
@@ -47,7 +143,9 @@ for (const file of pages) {
   }
 }
 const media = files.filter(f => f.endsWith('.webp'));
+assert.equal(media.length, allowedImages.size, 'Only images from the supplied portfolio may ship');
 for (const file of media) {
+  assert(allowedImages.has(path.relative(root, file).split(path.sep).join('/')), `Image outside approved portfolio: ${file}`);
   const bytes = await readFile(file);
   assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', `Incorrect image format: ${file}`);
   assert(bytes.length < 1024 * 1024, `Review large image: ${file}`);

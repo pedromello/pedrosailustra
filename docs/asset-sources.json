@@ -1,110 +1,436 @@
 [
   {
-    "file": "public/images/descobertas.webp",
+    "id": "arte-30",
+    "source": "Outros/IMG_2706.PNG",
+    "sha256": "6f67759457ccf2c993eb678a309b1e61337917b85e02988eb824eb3126f42cb0",
+    "sourceBytes": 18187125,
+    "files": [
+      "images/artes/arte-30.webp",
+      "images/artes/arte-30-1200.webp",
+      "images/artes/arte-30-640.webp"
+    ],
+    "outputBytes": 1001512,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/248880029/Childrens-Book-Illustration",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/945af8248880029.Y3JvcCw5MzQsNzMxLDgwLDA.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 159172,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/espelho.webp",
+    "id": "arte-10",
+    "source": "O Que Tem No Começo_/Cópia de Ilustração_13.png",
+    "sha256": "281d28713a9b3699fbe84df6a378e76f3de85adfb666808123a29140755d354b",
+    "sourceBytes": 27619838,
+    "files": [
+      "images/artes/arte-10.webp",
+      "images/artes/arte-10-1200.webp",
+      "images/artes/arte-10-640.webp"
+    ],
+    "outputBytes": 382492,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/249954245/O-Espelho-da-Identidade",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/590ab6249954245.Y3JvcCw5OTksNzgyLDI5OSww.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 135812,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/foguetes.webp",
+    "id": "arte-02",
+    "source": "A Façanha do Gato/IMG_2682.PNG",
+    "sha256": "7bfa52ecc8be1f36312f74c00794448de917cbbd39a4e23462aa6f71576b6ade",
+    "sourceBytes": 7867633,
+    "files": [
+      "images/artes/arte-02.webp",
+      "images/artes/arte-02-1200.webp",
+      "images/artes/arte-02-640.webp"
+    ],
+    "outputBytes": 500926,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/237391825/Foguetes-na-Mente-Sorriso-Valente",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/d6ec00237391825.Y3JvcCw2NDksNTA4LDkxLDEwNA.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 75468,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/caramelo.webp",
+    "id": "arte-21",
+    "source": "Os Grandes Amigos de Leo/IMG_2407.PNG",
+    "sha256": "69b1fa4a7768ace08c9d9fc7e2c5e8302e8d7c585c042d265af883f5f8a46f0e",
+    "sourceBytes": 17440523,
+    "files": [
+      "images/artes/arte-21.webp",
+      "images/artes/arte-21-1200.webp",
+      "images/artes/arte-21-640.webp"
+    ],
+    "outputBytes": 488234,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/237545257/Caramelo",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/ee6f03237545257.Y3JvcCw0NzQsMzcxLDUzMywyMTY.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 57672,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/exagerar.webp",
+    "id": "arte-28",
+    "source": "Outros/IMG_2703.PNG",
+    "sha256": "e70feef423fe7ee720f93ed4108f96edb24b8d7f1db3492622fb3f886e088966",
+    "sourceBytes": 11148059,
+    "files": [
+      "images/artes/arte-28.webp",
+      "images/artes/arte-28-1200.webp",
+      "images/artes/arte-28-640.webp"
+    ],
+    "outputBytes": 886328,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/226260079/Nao-estas-a-exagerar",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/14155c226260079.Y3JvcCw2NjcsNTIxLDE3NDYsMzQ4.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 125502,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/tesouro.webp",
+    "id": "arte-17",
+    "source": "O Quintal Mágico da Vovó Aracy/IMG_2670.PNG",
+    "sha256": "b8c2f43f8a07209d3c94bd46628730ed91c420ea1577b9c7fa092d7a4d15e660",
+    "sourceBytes": 18473128,
+    "files": [
+      "images/artes/arte-17.webp",
+      "images/artes/arte-17-1200.webp",
+      "images/artes/arte-17-640.webp"
+    ],
+    "outputBytes": 283426,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/202857879/Projeto-Pessoal-Livro-Infantil",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/projects/max_808_webp/736a1c202857879.Y3JvcCwxMjAwLDkzOCwwLDEzMA.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 169746,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/leo-sala.webp",
+    "id": "arte-03",
+    "source": "A Façanha do Gato/IMG_2700.PNG",
+    "sha256": "b2bd7b174112aad5e0e8b8d9de819724f445de0449e3118afe7b1156a72a2b47",
+    "sourceBytes": 6930235,
+    "files": [
+      "images/artes/arte-03.webp",
+      "images/artes/arte-03-1200.webp",
+      "images/artes/arte-03-640.webp"
+    ],
+    "outputBytes": 695962,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/248880029/Childrens-Book-Illustration",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/222757248880029.6a025891474a4.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 228058,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/leo-personagens.webp",
+    "id": "arte-31",
+    "source": "Outros/IMG_2707.PNG",
+    "sha256": "18bb3805c41c7bd334f57642b8d99f7a3c6d60213445fd5aaf4e78b046eba266",
+    "sourceBytes": 24897983,
+    "files": [
+      "images/artes/arte-31.webp",
+      "images/artes/arte-31-1200.webp",
+      "images/artes/arte-31-640.webp"
+    ],
+    "outputBytes": 545846,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/248880029/Childrens-Book-Illustration",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/43bc08248880029.6a02589146d18.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 82266,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/foguetes-cena.webp",
+    "id": "arte-06",
+    "source": "Ana e o Espelho da Identidade/IMG_2547.PNG",
+    "sha256": "efc07ebcb5125830575b9b162c4d9df6e9f10e67541ab5b5df1e4a2177d28c96",
+    "sourceBytes": 14944145,
+    "files": [
+      "images/artes/arte-06.webp",
+      "images/artes/arte-06-1200.webp",
+      "images/artes/arte-06-640.webp"
+    ],
+    "outputBytes": 430578,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/237391825/Foguetes-na-Mente-Sorriso-Valente",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/445233237391825.68ffd530d0e80.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 178466,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/espelho-cena.webp",
+    "id": "arte-24",
+    "source": "Os Grandes Amigos de Leo/IMG_2697.PNG",
+    "sha256": "07c212a7fdb2b5b0c21736ff8ac92113cbb76b6b724ab36afcce12ecf1d6b725",
+    "sourceBytes": 14408050,
+    "files": [
+      "images/artes/arte-24.webp",
+      "images/artes/arte-24-1200.webp",
+      "images/artes/arte-24-640.webp"
+    ],
+    "outputBytes": 1211448,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/249954245/O-Espelho-da-Identidade",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/03d787249954245.6a13bf5d74643.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 210252,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/espelho-capa.webp",
+    "id": "arte-12",
+    "source": "O Que Tem No Começo_/Cópia de Ilustração_6.png",
+    "sha256": "3fc55ce9f8adc6c51e7b80600a1b32323a3bb48681e3d6f40433a8acd16f25a3",
+    "sourceBytes": 18937250,
+    "files": [
+      "images/artes/arte-12.webp",
+      "images/artes/arte-12-1200.webp",
+      "images/artes/arte-12-640.webp"
+    ],
+    "outputBytes": 287844,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/249954245/O-Espelho-da-Identidade",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp/3054eb249954245.6a13bf5d73011.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 241912,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   },
   {
-    "file": "public/images/caramelo-cena.webp",
+    "id": "arte-20",
+    "source": "O Quintal Mágico da Vovó Aracy/IMG_2685.PNG",
+    "sha256": "9f0485416d86319bc296ab2d0d1d21e8f9f52282ef9e937fcf1528175e8838ac",
+    "sourceBytes": 19238728,
+    "files": [
+      "images/artes/arte-20.webp",
+      "images/artes/arte-20-1200.webp",
+      "images/artes/arte-20-640.webp"
+    ],
+    "outputBytes": 240916,
     "author": "Pedro Sá",
-    "sourcePage": "https://www.behance.net/gallery/237545257/Caramelo",
-    "sourceImage": "https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/e34a69237545257.690d0e0a0657b.png",
-    "downloadedAt": "2026-09-06",
-    "bytes": 113626,
-    "rights": "Todos os direitos reservados aos titulares. Reprodução no protótipo solicitada pelo usuário."
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-08",
+    "source": "Ana e o Espelho da Identidade/IMG_2698.PNG",
+    "sha256": "67197ba757cf7cb2a0f43b0b15e3761206e6a93d43eb89102a81f186c437c88d",
+    "sourceBytes": 16434799,
+    "files": [
+      "images/artes/arte-08.webp",
+      "images/artes/arte-08-1200.webp",
+      "images/artes/arte-08-640.webp"
+    ],
+    "outputBytes": 378836,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-01",
+    "source": "A Façanha do Gato/IMG_2276.PNG",
+    "sha256": "ff82704ebae2f8e0730150ed6a9ddd465d424396bbae1b07ac3382542ff747bd",
+    "sourceBytes": 7463014,
+    "files": [
+      "images/artes/arte-01.webp",
+      "images/artes/arte-01-1200.webp",
+      "images/artes/arte-01-640.webp"
+    ],
+    "outputBytes": 846762,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-11",
+    "source": "O Que Tem No Começo_/Cópia de Ilustração_5.png",
+    "sha256": "ef2e69d82eef09171e8120ab5b25077809cefb7d1b2ea39f10fa6ff68074f75a",
+    "sourceBytes": 27079844,
+    "files": [
+      "images/artes/arte-11.webp",
+      "images/artes/arte-11-1200.webp",
+      "images/artes/arte-11-640.webp"
+    ],
+    "outputBytes": 294276,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-23",
+    "source": "Os Grandes Amigos de Leo/IMG_2558.PNG",
+    "sha256": "a1d21a2d2519161ed4c22bb7e171a38090e94dcef0bebf44f0533cb8b7ae9ccf",
+    "sourceBytes": 10991897,
+    "files": [
+      "images/artes/arte-23.webp",
+      "images/artes/arte-23-1200.webp",
+      "images/artes/arte-23-640.webp"
+    ],
+    "outputBytes": 724246,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-18",
+    "source": "O Quintal Mágico da Vovó Aracy/IMG_2671.PNG",
+    "sha256": "3181e6c3740c5e689efb625185b705518e5623150a38e1812084d6a4df2ec724",
+    "sourceBytes": 18760440,
+    "files": [
+      "images/artes/arte-18.webp",
+      "images/artes/arte-18-1200.webp",
+      "images/artes/arte-18-640.webp"
+    ],
+    "outputBytes": 308932,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-05",
+    "source": "Ana e o Espelho da Identidade/IMG_2459.PNG",
+    "sha256": "d9004bb86174c3f226122ab5dffb097cbf5fcea27df46d2d16d9f5fa7e089e46",
+    "sourceBytes": 18194800,
+    "files": [
+      "images/artes/arte-05.webp",
+      "images/artes/arte-05-1200.webp",
+      "images/artes/arte-05-640.webp"
+    ],
+    "outputBytes": 378844,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-29",
+    "source": "Outros/IMG_2704.PNG",
+    "sha256": "e4d5436f6a449e4fb0cc89f12a2f9e5ea438d0a47c0fd178aa31742e8162f9c6",
+    "sourceBytes": 5246091,
+    "files": [
+      "images/artes/arte-29.webp",
+      "images/artes/arte-29-1200.webp",
+      "images/artes/arte-29-640.webp"
+    ],
+    "outputBytes": 558624,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-19",
+    "source": "O Quintal Mágico da Vovó Aracy/IMG_2672.PNG",
+    "sha256": "33f220a636b90c5bf9a16b8d33c8fb1f2dc6d53cebb96564788617f26aba5ef9",
+    "sourceBytes": 15975930,
+    "files": [
+      "images/artes/arte-19.webp",
+      "images/artes/arte-19-1200.webp",
+      "images/artes/arte-19-640.webp"
+    ],
+    "outputBytes": 333766,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-13",
+    "source": "O Que Tem no Final_/IMG_2701.PNG",
+    "sha256": "85421bf2c02a0c3da5e98f0685869b517d57e6ac7f429dbc59aa10586627bfd4",
+    "sourceBytes": 72397336,
+    "files": [
+      "images/artes/arte-13.webp",
+      "images/artes/arte-13-1200.webp",
+      "images/artes/arte-13-640.webp"
+    ],
+    "outputBytes": 420138,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-04",
+    "source": "Ana e o Espelho da Identidade/123.png",
+    "sha256": "ba765364557499dd2e3be988664659aeef79638358a4f2338ba412c2733e1b59",
+    "sourceBytes": 2157596,
+    "files": [
+      "images/artes/arte-04.webp",
+      "images/artes/arte-04-1200.webp",
+      "images/artes/arte-04-640.webp"
+    ],
+    "outputBytes": 350778,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-09",
+    "source": "O Que Tem No Começo_/Cópia de Ilustração_11.png",
+    "sha256": "ff9b2adfea34e88543dc82c787c799e0904d5d7b606424557d0b2b3500994aef",
+    "sourceBytes": 28109278,
+    "files": [
+      "images/artes/arte-09.webp",
+      "images/artes/arte-09-1200.webp",
+      "images/artes/arte-09-640.webp"
+    ],
+    "outputBytes": 356774,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-22",
+    "source": "Os Grandes Amigos de Leo/IMG_2552.PNG",
+    "sha256": "717231b1e4c358c864ccf994c5d45ebeaade233ff8168581d65f36438fe40472",
+    "sourceBytes": 15644636,
+    "files": [
+      "images/artes/arte-22.webp",
+      "images/artes/arte-22-1200.webp",
+      "images/artes/arte-22-640.webp"
+    ],
+    "outputBytes": 445268,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-16",
+    "source": "O Quintal Mágico da Vovó Aracy/IMG_2669.PNG",
+    "sha256": "d0157e8678d0081d9661f2962a1bd730f11fb99a580eab729354912db6a74b56",
+    "sourceBytes": 14915570,
+    "files": [
+      "images/artes/arte-16.webp",
+      "images/artes/arte-16-1200.webp",
+      "images/artes/arte-16-640.webp"
+    ],
+    "outputBytes": 243968,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-07",
+    "source": "Ana e o Espelho da Identidade/IMG_2556.PNG",
+    "sha256": "2293adcbf4dfa89be2051826a26697271aa4e79066ddc2b4c64a971db631516d",
+    "sourceBytes": 14463439,
+    "files": [
+      "images/artes/arte-07.webp",
+      "images/artes/arte-07-1200.webp",
+      "images/artes/arte-07-640.webp"
+    ],
+    "outputBytes": 439220,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-14",
+    "source": "O Que Tem no Final_/IMG_2702.PNG",
+    "sha256": "407dec8e1af77862c4279f5268fee15d57b81baddc55a823fb57ffef6c52fe88",
+    "sourceBytes": 38439605,
+    "files": [
+      "images/artes/arte-14.webp",
+      "images/artes/arte-14-1200.webp",
+      "images/artes/arte-14-640.webp"
+    ],
+    "outputBytes": 345830,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-26",
+    "source": "Os Grandes Amigos de Leo/Portfolio Os Grandes Amigos de Leo.png",
+    "sha256": "5097714656d83242441d89fae1510a77cfe440cf48873d2ce105f274279229fb",
+    "sourceBytes": 451530,
+    "files": [
+      "images/artes/arte-26.webp",
+      "images/artes/arte-26-1200.webp",
+      "images/artes/arte-26-640.webp"
+    ],
+    "outputBytes": 145784,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-25",
+    "source": "Os Grandes Amigos de Leo/Página 4.png",
+    "sha256": "949162ec56597b26ba30e9dc913c051d00ffa688a462e0e8679a46b9fcde3bc1",
+    "sourceBytes": 1084546,
+    "files": [
+      "images/artes/arte-25.webp",
+      "images/artes/arte-25-1200.webp",
+      "images/artes/arte-25-640.webp"
+    ],
+    "outputBytes": 267906,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-15",
+    "source": "O Quintal Mágico da Vovó Aracy/Capa.png",
+    "sha256": "c56efcc82e0b32d490673973ab3533e203c3a2571207025abdc19a478c4f4026",
+    "sourceBytes": 18601738,
+    "files": [
+      "images/artes/arte-15.webp",
+      "images/artes/arte-15-1200.webp",
+      "images/artes/arte-15-640.webp"
+    ],
+    "outputBytes": 420236,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
+  },
+  {
+    "id": "arte-27",
+    "source": "Os Grandes Amigos de Leo/Sala de Aula.png",
+    "sha256": "f768321422a7c33051652fcc2ef6fdd430e0dc40a3e84f7ce91a22fe24e3949e",
+    "sourceBytes": 1515616,
+    "files": [
+      "images/artes/arte-27.webp",
+      "images/artes/arte-27-1200.webp",
+      "images/artes/arte-27-640.webp"
+    ],
+    "outputBytes": 409936,
+    "author": "Pedro Sá",
+    "origin": "Portfólio local enviado pelo ilustrador em setembro de 2026. Todos os direitos reservados."
   }
 ]
