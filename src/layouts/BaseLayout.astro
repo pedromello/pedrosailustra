@@ -9,6 +9,30 @@ const t = messages[locale];
 const { title = t.title, description = t.description } = Astro.props;
 const suffix = notFound ? '404/' : '';
 const canonical = Astro.site && !notFound ? new URL(localePath(locale), Astro.site) : undefined;
+const siteRoot = Astro.site ? new URL(localPath(), Astro.site).href : undefined;
+const socialImage = Astro.site ? new URL(localPath('images/pedro-sa-avatar.jpg'), Astro.site).href : undefined;
+const structuredData = canonical && siteRoot ? {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person', '@id': `${siteRoot}#artist`, name: artist.name,
+      url: siteRoot, image: socialImage, jobTitle: t.jobTitle,
+      sameAs: [artist.instagram, artist.behance],
+    },
+    {
+      '@type': 'WebSite', '@id': `${siteRoot}#website`, url: siteRoot,
+      name: 'Pedro Sá Ilustra', publisher: { '@id': `${siteRoot}#artist` },
+      inLanguage: locales.map(lang => messages[lang].lang),
+    },
+    {
+      '@type': 'ProfilePage', '@id': `${canonical.href}#profile`, url: canonical.href,
+      name: title, description, inLanguage: t.lang,
+      isPartOf: { '@id': `${siteRoot}#website` },
+      mainEntity: { '@id': `${siteRoot}#artist` },
+      primaryImageOfPage: { '@type': 'ImageObject', url: socialImage, width: 276, height: 276, caption: t.socialImageAlt },
+    },
+  ],
+} : undefined;
 ---
 <!doctype html>
 <html lang={t.lang} data-auto-locale={autoLocale ? 'true' : undefined} data-base={localPath()} data-locale-suffix={suffix}>
@@ -24,14 +48,31 @@ const canonical = Astro.site && !notFound ? new URL(localePath(locale), Astro.si
     {canonical && <>
       <link rel="canonical" href={canonical} />
       {locales.map(lang => <link rel="alternate" hreflang={messages[lang].lang} href={new URL(localePath(lang), Astro.site)} />)}
+      <link rel="alternate" hreflang="pt" href={new URL(localePath('pt'), Astro.site)} />
       <link rel="alternate" hreflang="x-default" href={new URL(localPath(), Astro.site)} />
+      <link rel="sitemap" type="application/xml" href={new URL(localPath('sitemap-index.xml'), Astro.site)} />
     </>}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pedro Sá Ilustra" />
     <meta property="og:locale" content={t.ogLocale} />
     {locales.filter(lang => lang !== locale).map(lang => <meta property="og:locale:alternate" content={messages[lang].ogLocale} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && !notFound && <>
+      <meta property="og:image" content={socialImage} />
+      <meta property="og:image:secure_url" content={socialImage} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="276" />
+      <meta property="og:image:height" content="276" />
+      <meta property="og:image:alt" content={t.socialImageAlt} />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={socialImage} />
+      <meta name="twitter:image:alt" content={t.socialImageAlt} />
+    </>}
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
     <link rel="icon" href={localPath('favicon.svg')} type="image/svg+xml" />
     <script>
       import { selectLocale, localeFromPath, preferenceKey } from '../i18n/locale.mjs';

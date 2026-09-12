@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { locales, selectLocale, localeFromPath } from '../src/i18n/locale.mjs';
 import { runInNewContext } from 'node:vm';
+import sharp from 'sharp';
 
 const root = path.resolve('dist');
 const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
@@ -151,4 +152,54 @@ for (const file of media) {
   assert(bytes.length < 1024 * 1024, `Review large image: ${file}`);
 }
 const bytes = (await Promise.all(files.map(f => stat(f)))).reduce((sum, s) => sum + s.size, 0);
+if (process.env.SITE_URL) {
+  const absolute = suffix => new URL(`${base}/${suffix}`, process.env.SITE_URL).href;
+  const imageUrl = absolute('images/pedro-sa-avatar.jpg');
+  for (const locale of ['', ...locales]) {
+    const html = await readFile(path.join(root, locale, 'index.html'), 'utf8');
+    const t = dictionaries[locale || 'pt'];
+    const meta = name => html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1];
+    assert.equal(meta('og:title'), escapeHtml(t.title));
+    assert.equal(meta('og:description'), escapeHtml(t.description));
+    assert.equal(meta('og:url'), absolute(`${locale || 'pt'}/`));
+    assert.equal(meta('og:site_name'), 'Pedro Sá Ilustra');
+    assert.equal(meta('og:image'), imageUrl);
+    assert.equal(meta('og:image:type'), 'image/jpeg');
+    assert.equal(meta('og:image:width'), '276');
+    assert.equal(meta('og:image:height'), '276');
+    assert.equal(meta('og:image:alt'), escapeHtml(t.socialImageAlt));
+    assert.equal(meta('twitter:card'), 'summary');
+    assert.equal(meta('twitter:title'), escapeHtml(t.title));
+    assert.equal(meta('twitter:description'), escapeHtml(t.description));
+    assert.equal(meta('twitter:image'), imageUrl);
+    assert.equal(meta('twitter:image:alt'), escapeHtml(t.socialImageAlt));
+    assert(!html.includes('noindex'), `Home must be indexable: ${locale}`);
+    const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+    assert(json, `Missing static structured data: ${locale}`);
+    const graph = JSON.parse(json)['@graph'];
+    assert.deepEqual(graph.map(node => node['@type']), ['Person', 'WebSite', 'ProfilePage']);
+    assert.equal(graph[0].jobTitle, t.jobTitle);
+    assert.equal(graph[0].image, imageUrl);
+    assert.equal(graph[2].url, absolute(`${locale || 'pt'}/`));
+    assert.equal(graph[2].mainEntity['@id'], graph[0]['@id']);
+    assert(html.includes(`rel="sitemap" type="application/xml" href="${absolute('sitemap-index.xml')}"`));
+    for (const language of locales) {
+      assert(html.includes(`hreflang="${dictionaries[language].lang}" href="${absolute(`${language}/`)}"`));
+    }
+    assert(html.includes(`hreflang="pt" href="${absolute('pt/')}"`));
+    assert(html.includes(`hreflang="x-default" href="${absolute('')}"`));
+  }
+  const sitemap = await readFile(path.join(root, 'sitemap-0.xml'), 'utf8');
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+  assert.deepEqual(urls.sort(), locales.map(locale => absolute(`${locale}/`)).sort(), 'Sitemap must contain only four canonical portfolio pages');
+  for (const language of [...Object.values(dictionaries).map(t => t.lang), 'pt', 'x-default']) {
+    assert.equal(sitemap.split(`hreflang="${language}"`).length - 1, 4, `Reciprocal sitemap language missing: ${language}`);
+  }
+  const avatar = await sharp(path.join(root, 'images/pedro-sa-avatar.jpg')).metadata();
+  assert.equal(avatar.format, 'jpeg');
+  assert.equal(avatar.width, 276);
+  assert.equal(avatar.height, 276);
+  assert.deepEqual(await readFile(path.join(root, 'images/pedro-sa-avatar.jpg')), await readFile('public/images/pedro-sa-avatar.jpg'));
+  console.log('SEO verified: static social cards, structured data, canonical/hreflang and four sitemap URLs.');
+}
 console.log(`${pages.length} pages, ${checked} local references, ${media.length} WebP images verified. Output: ${(bytes / 1024 / 1024).toFixed(2)} MiB.`);
