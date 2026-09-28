@@ -1,6 +1,7 @@
-@import '@fontsource-variable/fraunces';
+@import '@fontsource/amatic-sc/latin-400.css';
+@import '@fontsource/amatic-sc/latin-700.css';
 @import '@fontsource-variable/manrope';
-:root{--paper:#faf9f6;--ink:#293c32;--muted:#586259;--accent:#ad402d;--green:#294f3f;--line:#d7dcd2;--lime:#e2edaa;--serif:'Fraunces Variable',Georgia,serif;--sans:'Manrope Variable',Arial,sans-serif}
+:root{--paper:#faf9f6;--ink:#293c32;--muted:#586259;--accent:#ad402d;--green:#294f3f;--line:#d7dcd2;--lime:#e2edaa;--serif:'Amatic SC',cursive;--sans:'Manrope Variable',Arial,sans-serif}
 
 .contact-email{font-size:.875rem;margin-top:1rem;overflow-wrap:anywhere}
 
@@ -184,3 +185,10 @@ h2{font-size:clamp(2.7rem,4vw,3.9rem)}
 .hero h1{font-size:2.7rem}
 .contact-grid h2{font-size:2.8rem}
 }
+
+/* Amatic's drawn letterforms need open spacing and its native bold weight. */
+h1,h2,.brand{font-weight:700;letter-spacing:.015em}
+h1 em,h2 em{font-style:normal}
+.site-header .primary-nav,.button,.eyebrow,.intro-gallery-link{font-family:var(--serif);font-weight:700;font-size:1.4rem;letter-spacing:.035em}
+.brand{font-size:3.2rem}
+@media(max-width:600px){.brand{font-size:2.6rem}.site-header .primary-nav{font-size:1.25rem}.eyebrow{font-size:1.2rem}}

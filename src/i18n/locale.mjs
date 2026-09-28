@@ -7,7 +7,7 @@ export function selectLocale(preferences = [], saved = null) {
     const language = String(preference).toLowerCase().split(/[-_]/)[0];
     if (locales.includes(language)) return language;
   }
-  return 'pt';
+  return 'en';
 }
 
 export function localeFromPath(pathname, base = '/') {

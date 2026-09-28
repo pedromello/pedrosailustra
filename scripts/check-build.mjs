@@ -29,8 +29,8 @@ assert.equal(selectLocale(['pt-PT']), 'pt');
 assert.equal(selectLocale(['fr-FR', 'es-ES']), 'fr');
 assert.equal(selectLocale(['fr-CA']), 'fr');
 assert.equal(selectLocale(['de-DE', 'es-ES']), 'es');
-assert.equal(selectLocale(['de-DE']), 'pt');
-assert.equal(selectLocale([]), 'pt');
+assert.equal(selectLocale(['de-DE']), 'en');
+assert.equal(selectLocale([]), 'en');
 assert.equal(selectLocale(['en-US'], 'es'), 'es');
 assert.equal(selectLocale(['en-US'], 'invalid'), 'en');
 assert.equal(localeFromPath('/pedrosailustra/es/missing/', '/pedrosailustra/'), 'es');
@@ -71,7 +71,7 @@ assert.equal(runLocaleClient({ saved: 'es' }).redirected, `${base}/es/?source=po
 assert.equal(runLocaleClient({ languages: ['fr-CA', 'en-US'] }).redirected, `${base}/fr/?source=portfolio#artes`);
 assert.equal(runLocaleClient({ saved: 'fr' }).redirected, `${base}/fr/?source=portfolio#artes`);
 assert.equal(runLocaleClient({ blocked: true }).redirected, `${base}/en/?source=portfolio#artes`);
-assert.equal(runLocaleClient({ languages: ['de-DE'] }).redirected, `${base}/pt/?source=portfolio#artes`);
+assert.equal(runLocaleClient({ languages: ['de-DE'] }).redirected, `${base}/en/?source=portfolio#artes`);
 assert.equal(runLocaleClient({ auto: false, saved: 'es', pathname: `${base}/en/` }).redirected, undefined);
 assert.equal(runLocaleClient({ suffix: '404/', pathname: `${base}/es/missing/`, saved: 'en', hash: '' }).redirected, `${base}/es/404/?source=portfolio`);
 for (const blocked of [false, true]) {
@@ -80,6 +80,8 @@ for (const blocked of [false, true]) {
   assert.equal(client.link.href, `https://example.test${base}/es/?source=portfolio#artes`);
   assert.equal(client.savedValues.length, blocked ? 0 : 1);
 }
+assert.equal(runLocaleClient({ pathname: '/', languages: ['pt-BR'] }).redirected, '/pt/?source=portfolio#artes');
+assert.equal(runLocaleClient({ pathname: '/index.html', languages: ['de-DE'] }).redirected, '/en/?source=portfolio#artes');
 const modifiedClick = runLocaleClient({ auto: false });
 modifiedClick.handlers.click({ button: 0, ctrlKey: true });
 assert.equal(modifiedClick.savedValues.length, 0, 'Opening a new tab must not overwrite the active language');
@@ -114,7 +116,7 @@ let checked = 0;
 for (const file of pages) {
   const html = await readFile(file, 'utf8');
   const locale = path.relative(root, file).split(path.sep)[0];
-  assert(html.includes(`lang="${dictionaries[locale]?.lang || 'pt-BR'}"`));
+  assert(html.includes(`lang="${dictionaries[locale]?.lang || (file === path.join(root, 'index.html') ? 'en' : 'pt-BR')}"`));
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `One heading per page: ${file}`);
   assert(!/localhost|127\.0\.0\.1|pedro\.tec\.br|GT-5NPZT8FB/.test(html), `Source-site data leaked: ${file}`);
   for (const tag of html.matchAll(/<(?:a|link|script|img)\b[^>]*>/g)) {
@@ -157,11 +159,11 @@ if (process.env.SITE_URL) {
   const imageUrl = absolute('images/pedro-sa-avatar.jpg');
   for (const locale of ['', ...locales]) {
     const html = await readFile(path.join(root, locale, 'index.html'), 'utf8');
-    const t = dictionaries[locale || 'pt'];
+    const t = dictionaries[locale || 'en'];
     const meta = name => html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1];
     assert.equal(meta('og:title'), escapeHtml(t.title));
     assert.equal(meta('og:description'), escapeHtml(t.description));
-    assert.equal(meta('og:url'), absolute(`${locale || 'pt'}/`));
+    assert.equal(meta('og:url'), absolute(`${locale || 'en'}/`));
     assert.equal(meta('og:site_name'), 'Pedro Sá Ilustra');
     assert.equal(meta('og:image'), imageUrl);
     assert.equal(meta('og:image:type'), 'image/jpeg');
@@ -180,7 +182,7 @@ if (process.env.SITE_URL) {
     assert.deepEqual(graph.map(node => node['@type']), ['Person', 'WebSite', 'ProfilePage']);
     assert.equal(graph[0].jobTitle, t.jobTitle);
     assert.equal(graph[0].image, imageUrl);
-    assert.equal(graph[2].url, absolute(`${locale || 'pt'}/`));
+    assert.equal(graph[2].url, absolute(`${locale || 'en'}/`));
     assert.equal(graph[2].mainEntity['@id'], graph[0]['@id']);
     assert(html.includes(`rel="sitemap" type="application/xml" href="${absolute('sitemap-index.xml')}"`));
     for (const language of locales) {

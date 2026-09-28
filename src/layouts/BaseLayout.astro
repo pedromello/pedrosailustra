@@ -77,7 +77,10 @@ const structuredData = canonical && siteRoot ? {
     <script>
       import { selectLocale, localeFromPath, preferenceKey } from '../i18n/locale.mjs';
       const root = document.documentElement;
-      const base = root.dataset.base!;
+      // The entry URL is authoritative, even if a cached page contains an old Pages base.
+      const base = root.dataset.autoLocale === 'true' && !root.dataset.localeSuffix
+        ? location.pathname.replace(/(?:index\.html)?$/, '').replace(/\/?$/, '/')
+        : root.dataset.base!;
       if (root.dataset.autoLocale === 'true') {
         let saved = null;
         try { saved = localStorage.getItem(preferenceKey); } catch { /* Private browsing may block storage. */ }
